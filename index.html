@@ -128,7 +128,7 @@ const F=[
 ${ln('M104 62H124')}${ln('M224 62H244')}${ln('M298 90V142')}${ln('M244 172H112')}${ln('M62 144V94')}
 ${box(14,36,90,52,'你')}${box(128,36,96,52,'你的程式')}${box(248,36,98,52,'AI',1)}${box(248,146,98,52,'產生回覆',1)}${box(14,146,96,52,'顯示答案')}
 <text x="174" y="22" text-anchor="middle" font-size="15" style="fill:var(--gold)">API 就是中間這條路</text><circle class="dot" r="7" fill="var(--gold)" stroke="#fff" stroke-width="2"/></svg>`,
-()=>osSeg()+`<div class="vs" role="img" aria-label="VS Code 示意：在上方選單開啟終端機，下方輸入指令"><div class="t"><span>檔案</span><span>編輯</span><mark>終端機</mark></div><div class="m"><div>ai-lab<br>&nbsp;hello.py</div><div>程式寫這裡</div></div><div class="b"><mark>指令打這裡</mark><br>${S.os==='win'?'PS E:\\ai-lab&gt;':'ai-lab %'} _</div></div>`,
+()=>osSeg()+`<div class="vs" role="img" aria-label="VS Code 示意：在上方選單開啟終端機，下方輸入指令"><div class="t"><span>檔案</span><span>編輯</span><mark>終端機</mark></div><div class="m"><div>ai-lab<br>&nbsp;hello.py</div><div>程式寫這裡</div></div><div class="b"><mark>指令打這裡</mark><br>${S.os==='win'?'PS C:\\ai-lab&gt;':'ai-lab %'} _</div></div>`,
 ()=>osSeg()+`<svg viewBox="0 0 360 190" role="img" aria-label="金鑰放進電腦的環境變數，不要寫進程式">${arrow}
 <g fill="none" stroke="var(--mid)" stroke-width="9"><circle cx="48" cy="84" r="22"/><path d="M70 84H122M104 84V102M120 84V106"/></g><text x="72" y="140" text-anchor="middle" font-size="16" font-weight="700">金鑰</text>
 ${ln('M140 84H186')}
@@ -619,7 +619,7 @@ const L4=[
  f:()=>parts('你想要的',[['CLAUDE.md','每次都遵守的規則'],['技能','重複的工作流程'],['子智能體','另外派一個助手分工'],['MCP','連接外部工具和資料']]),
  d:['這一關的目標：讓 Claude Code 讀你的筆記、整理並檢查','沿用第 2 關的 tools.py 和 notes 資料夾']},
 {t:'開啟 Claude Code',p:'已經安裝就直接確認版本，再從 ai-lab 資料夾啟動。',
- f:()=>osSeg()+`<div class="vs" role="img" aria-label="在 ai-lab 的終端機輸入 claude"><div class="t"><mark>終端機</mark></div><div class="b">${S.os==='win'?'PS E:\\ai-lab&gt;':'ai-lab %'} claude<br><br>想做什麼？ _</div></div>`,
+ f:()=>osSeg()+`<div class="vs" role="img" aria-label="在 ai-lab 的終端機輸入 claude"><div class="t"><mark>終端機</mark></div><div class="b">${S.os==='win'?'PS C:\\ai-lab&gt;':'ai-lab %'} claude<br><br>想做什麼？ _</div></div>`,
  d:['終端機執行 claude --version，有版本號就跳過安裝','沒有的話執行安裝指令，再開新的終端機','在 ai-lab 資料夾執行 claude，依畫面登入'],
  c:()=>S.os==='win'?[['安裝（Windows PowerShell）','irm https://claude.ai/install.ps1 | iex'],['啟動','claude']]:[['安裝（Mac）','curl -fsSL https://claude.ai/install.sh | bash'],['啟動','claude']]},
 {t:'寫下固定規則',p:'CLAUDE.md 放在專案資料夾，每次開啟都會自動讀取，不用重講。',
