@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 學習地圖</title>
-<meta name="claude:search" content="AI 學習地圖：用圖解步驟卡自學 AI 的繁體中文教學網站。四關依序教呼叫 Claude API、工具調用、RAG 文件問答，以及 Claude Code 的技能、子智能體和 MCP。附進度打勾、小測驗、名詞小卡、朗讀與複製程式碼。暖炭古銅配色，像課程平台或互動教材。">
+<meta name="claude:search" content="AI 學習地圖：用圖解步驟卡自學 AI 的繁體中文教學網站。四關依序教呼叫 Claude API、工具調用、RAG 文件問答，以及 Claude Code 的技能、子智能體和 MCP。附進度打勾、小測驗、名詞小卡與複製程式碼。暖炭古銅配色，像課程平台或互動教材。">
 <style>
 :root{color-scheme:light;--main:#37312b;--bg:#f5f2ed;--card:#fff;--text:#231f1b;--sub:#6a6058;--line:#e8e2d9;--soft:#f0e8dc;--gold:#a06a2c;--mid:#b07a3c;--pale:#e0c7a3;--note:#35567a;--notebg:#e6edf5}
 *{box-sizing:border-box;min-width:0}
@@ -717,47 +717,32 @@ map(){const now=S.p.findIndex((p,i)=>p.done.length<LEN[i]);
  return `<div class="road">${LEVELS.map((r,i)=>{const p=S.p[i],n=p.done.length,all=n===LEN[i],on=all||i===now;return `<section class="stop ${on?'on':''}"><div class="num">${all?CHECK:i+1}</div><div class="card"><div><b>${r.n}</b><small>${r.g}</small></div><svg viewBox="0 0 96 88" aria-hidden="true">${ICON[i]}</svg><div style="grid-column:1/-1"><div class="bar"><i style="width:${n/LEN[i]*100}%"></i></div><div class="foot"><strong>${n}/${LEN[i]}</strong>${n?`<button class="tag" data-reset="${i}" aria-label="清除第 ${i+1} 關進度">${arm===i?'確定？':'清除'}</button>`:''}<button class="pill ${i===now?'go':''}" data-go="${i}">${all?'再看一次':n||p.at?`繼續第 ${p.at+1} 步`:'開始'}</button></div></div></div></section>`}).join('')}</div>`},
 learn(){const st=LV().steps,p=P(),s=st[p.at],d=typeof s.d==='function'?s.d():s.d;let c=s.c?s.c():[];if(typeof c[0]==='string')c=[c];
  return `${lvSeg()}<div class="dots" style="grid-template-columns:repeat(${st.length},minmax(0,1fr))">${st.map((x,i)=>`<button data-s="${i}" class="${p.done.includes(i)?'ok':''}" ${i===p.at?'aria-current="step"':''} aria-label="第 ${i+1} 步 ${x.t}${p.done.includes(i)?'，已完成':''}">${i+1}</button>`).join('')}</div>
-<article class="card step"><div class="fig">${s.f()}</div><div><div class="head" style="margin:0;flex-wrap:nowrap"><h1>${s.t}</h1><button class="pill" id="speak" style="flex:none">朗讀</button></div><p>${s.p}</p><ol class="do">${d.map(x=>`<li>${x}</li>`).join('')}</ol>${c.map(code).join('')}${s.w?`<p class="warn">${s.w()}</p>`:''}</div></article>
+<article class="card step"><div class="fig">${s.f()}</div><div><h1>${s.t}</h1><p>${s.p}</p><ol class="do">${d.map(x=>`<li>${x}</li>`).join('')}</ol>${c.map(code).join('')}${s.w?`<p class="warn">${s.w()}</p>`:''}</div></article>
 <div class="nav"><button class="pill" id="prev" ${p.at?'':'disabled'}>上一步</button><button class="pill go" id="next">${p.at===st.length-1?`完成第 ${S.lv+1} 關`:'完成，下一步'}</button></div>`},
 cards(){return `${lvSeg()}<div class="grid">${LV().cards.map((c,i)=>`<button class="card flip" data-c="${i}" aria-pressed="false">${c[0]}</button>`).join('')}</div>`},
 quiz(){const Q=LV().quiz,a=Q.map((_,i)=>P().ans[i]??null),n=a.filter(x=>x!==null).length,ok=a.filter((x,i)=>x===Q[i][2]).length;
  return `${lvSeg()}<div style="max-width:760px;margin:auto"><div class="head"><h1>${n===5?`答對 ${ok} 題，共 5 題`:`已答 ${n}/5`}</h1><button class="pill" id="again" ${n?'':'disabled'}>重新作答</button></div>${Q.map((q,i)=>`<section class="card q"><h2>${i+1}. ${q[0]}</h2>${q[1].map((o,j)=>{const done=a[i]!==null,y=done&&j===q[2],x=done&&j===a[i]&&!y;return `<button data-q="${i}" data-o="${j}" ${done?'disabled':''} class="${y?'yes':x?'no':''}"><span>${o}</span><span>${y?'正確答案':x?'你的答案':''}</span></button>`}).join('')}${a[i]!==null?`<p class="warn">${a[i]===q[2]?'答對了。':'答錯了。'}${q[3]}</p>`:''}</section>`).join('')}</div>`}};
-const hush=()=>{try{window.speechSynthesis?.cancel()}catch{}};
 function draw(top){app.innerHTML=V[S.view]();document.querySelectorAll('.tabs button').forEach(b=>b.dataset.v===S.view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));save();if(top)scrollTo(0,0)}
-function show(v){hush();$('#msg').hidden=true;arm=-1;S.view=v;if(location.hash.slice(1)!==v)location.hash=v;draw(true)}
-function speak(b){
- const ss=window.speechSynthesis;
- if(!ss||!window.SpeechSynthesisUtterance)return say('這個裝置不支援朗讀');
- if(b.textContent==='停止'){hush();b.textContent='朗讀';return}
- const s=LV().steps[P().at],d=typeof s.d==='function'?s.d():s.d;
- const u=new SpeechSynthesisUtterance([s.t,s.p,...d.map(x=>x.replace(/<[^>]+>/g,''))].join('。'));
- u.lang='zh-TW';u.rate=.95;const vs=ss.getVoices(),v=vs.find(x=>/zh[-_]TW/i.test(x.lang))||vs.find(x=>/^zh/i.test(x.lang));if(v)u.voice=v;
- const end=()=>{if(b.isConnected)b.textContent='朗讀'};
- u.onend=end;u.onerror=e=>{end();if(!/cancel|interrupt/.test(e.error))say('這個裝置無法朗讀')};
- ss.cancel();ss.speak(u);b.textContent='停止';
- setTimeout(()=>{if(b.isConnected&&b.textContent==='停止'&&!ss.speaking&&!ss.pending){end();say('這個裝置無法朗讀')}},2500);
-}
+function show(v){$('#msg').hidden=true;arm=-1;S.view=v;if(location.hash.slice(1)!==v)location.hash=v;draw(true)}
 async function copy(i){const c=document.querySelectorAll('.code code')[i];
  try{await navigator.clipboard.writeText(c.textContent);say('已複製')}
  catch{const r=document.createRange();r.selectNodeContents(c);const g=getSelection();g.removeAllRanges();g.addRange(r);say('已選取，請自行複製')}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.v)show(d.v);
- else if(d.l){hush();S.lv=+d.l;draw(true);$('.lv [aria-pressed=true]').focus({preventScroll:true})}
- else if(d.s){hush();P().at=+d.s;draw(true)}
- else if(d.t){hush();const on=!!d.on;if(d.t==='os')S.os=on?'win':'mac';else T[d.t]=on;draw();$(`[data-t="${d.t}"][data-on="${d.on}"]`).focus({preventScroll:true})}
+ else if(d.l){S.lv=+d.l;draw(true);$('.lv [aria-pressed=true]').focus({preventScroll:true})}
+ else if(d.s){P().at=+d.s;draw(true)}
+ else if(d.t){const on=!!d.on;if(d.t==='os')S.os=on?'win':'mac';else T[d.t]=on;draw();$(`[data-t="${d.t}"][data-on="${d.on}"]`).focus({preventScroll:true})}
  else if(d.k){pick=+d.k;draw();$(`[data-k="${pick}"]`).focus({preventScroll:true})}
  else if(d.c){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=LV().cards[d.c][on?1:0]}
  else if(d.q){const a=P().ans;for(let i=0;i<5;i++)a[i]??=null;a[d.q]=+d.o;draw()}
  else if(d.go){S.lv=+d.go;show('learn')}
  else if(d.reset){const i=+d.reset;if(arm!==i)arm=i;else{arm=-1;S.p[i].done=[];S.p[i].at=0}draw()}
  else if(d.copy)copy(+d.copy);
- else if(b.id==='prev'){hush();P().at--;draw(true)}
- else if(b.id==='next'){const p=P(),end=LEN[S.lv]-1;if(!p.done.includes(p.at))p.done.push(p.at);if(p.at<end){hush();p.at++;draw(true)}else{const left=LEN[S.lv]-p.done.length,k=S.lv+1;show('map');say(left?`第 ${k} 關還有 ${left} 步沒打勾`:`第 ${k} 關完成`)}}
+ else if(b.id==='prev'){P().at--;draw(true)}
+ else if(b.id==='next'){const p=P(),end=LEN[S.lv]-1;if(!p.done.includes(p.at))p.done.push(p.at);if(p.at<end){p.at++;draw(true)}else{const left=LEN[S.lv]-p.done.length,k=S.lv+1;show('map');say(left?`第 ${k} 關還有 ${left} 步沒打勾`:`第 ${k} 關完成`)}}
  else if(b.id==='again'){P().ans=[];draw(true)}
- else if(b.id==='speak')speak(b);
 });
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v)&&v!==S.view)show(v)});
-addEventListener('pagehide',hush);
 {const v=location.hash.slice(1);if(VIEWS.includes(v))S.view=v}
 draw();
 }
